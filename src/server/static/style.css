@@ -146,10 +146,9 @@ header p {
 }
 
 .data-buttons button:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-
+  opacity: 0.5;
+  cursor: default;
+}
 
 .settings {
   background-color: white;
@@ -181,7 +180,7 @@ header p {
 
 .setting-subsection-title {
   margin: 5px;
-  color:rgb(124, 124, 124);
+  color: rgb(124, 124, 124);
   display: flex;
   justify-content: center;
 }
@@ -264,7 +263,8 @@ button.setting:active {
   font-size: 0.5em;
 }
 
-.block:hover {
+.block:hover,
+.block.is-active {
   transform: translate(0px, -1px);
   filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.4));
 }

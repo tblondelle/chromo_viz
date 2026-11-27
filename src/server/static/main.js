@@ -2,6 +2,7 @@ const width = 500;
 const labelWidth = 30;
 const labelMargin = 10;
 const topMargin = 3;
+const bottomMargin = 3;
 
 let data_state = []
 let state_position = 0;
@@ -104,7 +105,7 @@ function draw(withAnimation = true) {
         .domain([0, maxTotal || 1])
         .range([0, width - labelWidth - labelMargin]);
 
-    const height = topMargin + nbChromosomes * (barHeight + rowGapBp) - rowGapBp;
+    const height = topMargin + nbChromosomes * (barHeight + rowGapBp) - rowGapBp + bottomMargin;
 
     // Drawing time.
     const svg = d3.select("#chart")
@@ -151,8 +152,9 @@ function draw(withAnimation = true) {
                 .style("cursor", "pointer")
                 .on("click", (event, d) => {
                     selectedBlock = d;
-                    rightMenu.hidden = false;
+                    event.currentTarget.classList.add("is-active");
 
+                    rightMenu.hidden = false;
                     rightMenu.style.position = "fixed";
 
                     const margin = 10;
@@ -283,17 +285,17 @@ function loadCsvText(text) {
 }
 
 
-    // Initial load
-    fetch("src/server/static/data.csv")
-        .then(response => {
-            if (!response.ok) throw new Error(`Erreur HTTP : ${response.status}`);
-            return response.text();
-        })
-        .then(loadCsvText)
-        .catch(error => {
-            console.error("Impossible to load CSV file:", error);
-            alert("The default CSV file could not be loaded.\n" + error);
-        });
+// Initial load
+fetch("src/server/static/data.csv")
+    .then(response => {
+        if (!response.ok) throw new Error(`Erreur HTTP : ${response.status}`);
+        return response.text();
+    })
+    .then(loadCsvText)
+    .catch(error => {
+        console.error("Impossible to load CSV file:", error);
+        alert("The default CSV file could not be loaded.\n" + error);
+    });
 
 
 // Listeners
@@ -388,9 +390,10 @@ rowGapInput.addEventListener("input", () => draw(false));
 document.addEventListener("click", event => {
     if (
         !event.target.closest("#right-menu") &&
-        !event.target.closest("#chart svg rect")
+        !event.target.closest("#chart svg rect") &&
+        !event.target.closest("input#color-picker")
     ) {
-        rightMenu.hidden = true;
+        closeMenu();
     }
 });
 
@@ -404,6 +407,7 @@ colorPicker.addEventListener("input", () => {
 
 colorPicker.addEventListener("change", () => {
     save(data);
+    closeMenu();
 });
 
 document.querySelector("#edit-color").addEventListener("click", () => {
@@ -430,8 +434,9 @@ document.querySelector("#edit-size").addEventListener("click", () => {
     }
 
     selectedBlock.size = size;
+
     draw();
-    rightMenu.hidden = true;
+    closeMenu();
     save(data);
 });
 
@@ -467,10 +472,8 @@ document.querySelector("#remove-seq").addEventListener("click", () => {
             })
     }
 
-    selectedBlock = null;
-
     draw();
-    rightMenu.hidden = true;
+    closeMenu();
     save(data);
 });
 
@@ -510,7 +513,7 @@ document.querySelector("#add-before").addEventListener("click", () => {
     data.splice(index, 0, newSequence);
 
     draw();
-    rightMenu.hidden = true;
+    closeMenu();
     save(data);
 });
 
@@ -550,7 +553,7 @@ document.querySelector("#add-after").addEventListener("click", () => {
     data.splice(index + 1, 0, newSequence);
 
     draw();
-    rightMenu.hidden = true;
+    closeMenu();
     save(data);
 });
 
@@ -574,9 +577,8 @@ document.querySelector("#remove-chr").addEventListener("click", () => {
         }
     });
 
-    selectedBlock = null;
     draw();
-    rightMenu.hidden = true;
+    closeMenu();
     save(data);
 });
 
@@ -603,9 +605,9 @@ document.querySelector("#add-before-chr").addEventListener("click", () => {
 
     data.push(...copies);
 
-    selectedBlock = null;
+
     draw();
-    rightMenu.hidden = true;
+    closeMenu();
     save(data);
 });
 
@@ -631,9 +633,8 @@ document.querySelector("#add-after-chr").addEventListener("click", () => {
 
     data.push(...copies);
 
-    selectedBlock = null;
     draw();
-    rightMenu.hidden = true;
+    closeMenu();
     save(data);
 });
 
@@ -642,6 +643,12 @@ document.querySelector(".reset-button").addEventListener("click", () => {
     draw();
     save(data_state[0])
 })
+
+function closeMenu() {
+    selectedBlock = null;
+    d3.select("#chart").selectAll("rect.block").classed("is-active", false);
+    rightMenu.hidden = true;
+}
 
 function undo() {
     state_position--;
