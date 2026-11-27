@@ -3,29 +3,32 @@ body {
   margin: 0;
 }
 
+h1, p {
+  margin: 0;
+}
+
 .page-header {
   display: flex;
-  align-items: normal;
+  align-items: center;
   justify-content: left;
   padding: 1rem 1.5rem;
   margin: 0;
   background: linear-gradient(to right, #f2f2f2, white);
   position: relative;
   z-index: 1;
-  /* padding-bottom: 20px; */
   box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  column-gap: 10px;
 }
 
-header h1,
-header p {
-  margin: 0;
+@media (max-width: 700px) {
+  .page-header {
+    flex-direction: column;
+  }
 }
 
 .header-button {
   margin: 5px;
-  padding: 5px;
-  padding-left: 2ch;
-  padding-right: 2ch;
+  padding: 5px 2ch 5px 2ch;
   border: none;
   border-radius: 4px;
   background: none;
@@ -34,7 +37,6 @@ header p {
   font-family: Arial, Helvetica, sans-serif;
   cursor: pointer;
 }
-
 
 .header-button:hover {
   background: white;
@@ -66,7 +68,7 @@ header p {
 }
 
 dialog {
-  width: min(90vw, 420px);
+  width: min(70vw, 420px);
   padding: 25px;
   border: 0;
   border-radius: 8px;
@@ -93,45 +95,32 @@ dialog h2 {
   cursor: pointer;
 }
 
-header p {
-  margin-top: 0.4rem;
-}
 
 .header-left {
   display: flex;
-  gap: 0;
-  /* aucun espace entre les deux */
+  gap: 10px;
 }
 
-.header-title {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 20px 0 0;
-}
-
-.home-button {
+.logo {
   display: flex;
   align-items: center;
-  margin-right: 10px;
   width: 30px;
 }
 
-.home-button img {
+.logo img {
   width: 28px;
   height: 28px;
-  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.589));
 }
 
-.data-buttons {
+.unredo-buttons {
   display: flex;
   justify-content: right;
   margin-left: auto;
   flex-wrap: wrap;
 }
 
-.data-buttons button {
-  background-color: white;
+.unredo-buttons button {
+  background-color: #fff0;
   padding: 5px 5px 5px 5px;
   border-radius: 15px;
   border: none;
@@ -141,11 +130,11 @@ header p {
   align-items: center;
 }
 
-.data-buttons button:hover:not(:disabled) {
+.unredo-buttons button:hover:not(:disabled) {
   text-decoration: underline;
 }
 
-.data-buttons button:disabled {
+.unredo-buttons button:disabled {
   opacity: 0.5;
   cursor: default;
 }
@@ -178,15 +167,20 @@ header p {
   transition: opacity 100ms ease, height 100ms ease;
 }
 
+.settings-menu.transparent {
+  max-height: 0px;
+  opacity: 0;
+}
+
+.setting-subsection {
+  margin: 5px;
+}
+
 .setting-subsection-title {
   margin: 5px;
   color: rgb(124, 124, 124);
   display: flex;
   justify-content: center;
-}
-
-.setting-subsection {
-  margin: 5px;
 }
 
 .setting-subsection-action {
@@ -196,14 +190,8 @@ header p {
   margin: 10px 0px 10px 0px;
 }
 
-.settings-menu.transparent {
-  max-height: 0px;
-  opacity: 0;
-}
-
 .vertical-separator {
   width: 1px;
-  /* height: 100px; */
   background-color: #000;
   margin: 10px 0px 10px 0px;
   background-color: #d8d8d8;
@@ -211,7 +199,7 @@ header p {
 
 .setting {
   padding: 10px 20px 10px 20px;
-  margin: 0px 10px 0px 10px;
+  margin: 5px 10px 5px 10px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -225,15 +213,11 @@ header p {
 }
 
 button.setting {
-  padding: 5px 20px 5px 20px;
+  padding: 10px 20px 10px 20px;
   border-radius: 15px;
   cursor: pointer;
   display: flex;
   flex-direction: row;
-}
-
-label.setting h1 {
-  margin-top: 2px;
 }
 
 button.setting:hover {
@@ -246,6 +230,7 @@ button.setting:active {
   background: #cfcfcf;
   box-shadow: 0px 0px 0px 1px rgb(0 0 0 / 20%);
 }
+
 
 .setting h1 {
   font-size: small;
@@ -275,7 +260,6 @@ button.setting:active {
   border-radius: 5px;
   padding: 4px;
   border: 1px solid #bcbcbc;
-
 }
 
 .right-menu-choice {
@@ -285,6 +269,10 @@ button.setting:active {
   padding: 3px 6px;
   cursor: pointer;
   border-radius: 5px;
+}
+
+.right-menu-choice:hover {
+  background-color: #e5e5e5;
 }
 
 #right-menu hr {
@@ -301,8 +289,4 @@ button.setting:active {
   width: 22px;
   height: 22px;
   flex: 0 0 22px;
-}
-
-.right-menu-choice:hover {
-  background-color: #e5e5e5;
 }
