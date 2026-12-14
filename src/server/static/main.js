@@ -798,7 +798,7 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-if (localSave.getStates().length >= 0) {
+if (localSave.getStates().length > 0) {
     dataStates = localSave.getStates();
     position = localSave.getPosition();
     activateUndoRedo();
