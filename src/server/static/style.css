@@ -294,3 +294,24 @@ button.setting:active {
   height: 22px;
   flex: 0 0 22px;
 }
+
+.right-menu-choice:hover {
+  background-color: #e5e5e5;
+}
+
+
+.check {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+#icon.is-checked .check {
+  opacity: 1;
+  animation: reveal-check 200ms ease-out forwards;
+}
+
+@keyframes reveal-check {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
